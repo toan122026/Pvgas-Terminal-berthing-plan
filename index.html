@@ -226,7 +226,7 @@ input,select{font:16px Barlow,sans-serif;min-height:44px;padding:0 10px;border:1
 const T={
 vi:{title:'Kế hoạch cập cầu tuần',term:'Kho cảng PV GAS Vũng Tàu',prev:'← Tuần trước',next:'Tuần sau →',now:'Tuần này',add:'+ Thêm lượt tàu',autoS:'(dự kiến)',autoNote:'Trạng thái đang tự suy ra theo giờ kế hoạch. Bấm nút trạng thái để xác nhận thực tế.',mCheck:'Văn bản có {n} tàu. Bỏ chọn tàu không cần, kiểm tra rồi bấm Lưu.',srcN:{kdk:'KH KDK',lxh:'LXH',oth:'văn bản khác',tbcv:'TBCV/Cảng vụ',man:'nhập tay'},wKeep:'Giữ {f} theo {s} (ưu tiên hơn); văn bản này ghi {v}.',kNext:'Sắp cập trong 24 giờ',kQty:'Khối lượng tuần: đã làm / kế hoạch',kCf:'Cảnh báo cầu bến',alongL:'Đang làm hàng (tô đặc)',docs:'Tài liệu tải lên',daysLeft:'còn {n} ngày',expiredS:'quá hạn',xExp:'Xóa {n} file quá 7 ngày',cfS:'⚠ Trùng cầu',cfLngS:'⚠ Vướng tàu LNG',cfChip:'trùng cầu',cfWith:'Trùng {j} với',cfAfter:'Dời tàu này cập sau {s}',cfRow:'Trùng cầu với {s}.',toJ1:'Chuyển sang Jetty 01 (giữ giờ)',prioNote:'Tàu KDK được ưu tiên – tàu này nhường cầu.',wToJ1:'Jetty 02 vướng tàu LNG {s} – đã chuyển sang Jetty 01.',hJetty:'chuyển cầu',kdkShip:'Tàu KDK (ưu tiên số 1)',cfLng:'Không được cập Jetty 02 khi tàu LNG {s} đang nằm cầu',cfLngHere:'Có tàu {s} ở Jetty 02 trong thời gian tàu LNG này nằm cầu – Jetty 02 phải để trống',cfLngRow:'Jetty 02 phải trống khi tàu LNG {s} nằm cầu.',stEarly:'Tàu chưa tới giờ cập cầu (ETB {t}). Nếu đúng là tàu đã “{s}”, bấm lại nút đó để xác nhận.',kdk:'Nhập KH KDK',preS:'Sơ bộ',preL:'Sơ bộ (KH KDK) – chờ lệnh xuất hàng',kdkAsk:'Claude đang đọc bảng kế hoạch… (thường 30–90 giây)',kdkTitle:'Kế hoạch KDK',kdkCheck:'Bỏ chọn dòng không muốn nhập, rồi bấm Lưu.',kdkSave:'Lưu các dòng đã chọn',kdkNone:'Không tìm thấy lượt tàu nào trong ảnh.',kdkDone:'Đã lưu',aNew:'Thêm mới',aUpd:'Cập nhật sơ bộ',aSkip:'Bỏ qua – đã có LXH',aPast:'Đã qua',colAct:'Xử lý',colWarn:'Lưu ý',hKdk:'nhập từ KH KDK',wHour:'Chưa có giờ về – tạm 07:00.',pdf:'Nhập từ PDF/ảnh',pdfReading:'Đang đọc file',pdfAsking:'Claude đang phân tích văn bản… (thường 10–40 giây)',pdfStop:'Dừng',pdfFrom:'Đã đọc từ',pdfCheck:'Kiểm tra lại các ô rồi bấm Lưu.',pdfFail:'Không đọc được văn bản này. Anh nhập tay hoặc gửi file cho Claude trong chat.',pdfDenied:'Trang chưa được phép dùng Claude để đọc văn bản.',pdfLimit:'Đã chạm giới hạn sử dụng Claude, thử lại sau ít phút.',pdfMatch:'Cập nhật lượt tàu có sẵn',pdfNew:'Lượt tàu mới',hPdf:'cập nhật từ',wNoTime:'Văn bản không có giờ — đang giữ giờ cũ hoặc tạm đặt 07:00–19:00.',wNoEtb:'Không có ETB — tạm lấy ETB = ETA.',xls:'Xuất Excel',jetty:'Cầu cảng',days:['Thứ Bảy','Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu'],dshort:['T7','CN','T2','T3','T4','T5','T6'],
 st:{plan:'Theo kế hoạch',under:'Đang hành trình',anchor:'Neo chờ',berth:'Đang làm hàng',left:'Đã rời cầu'},
-cat:{imp:'LPG lạnh + LPG áp lực (nhập)',dom:'LPG áp lực nội địa',dc:'LPG áp lực DC',exp:'LPG áp lực xuất khẩu',vcm:'VCM',cond:'Condensate / Mogas',lng:'LNG'},
+cat:{imp:'LPG lạnh + LPG định áp (nhập)',dom:'LPG định áp nội địa',dc:'LPG định áp DC',exp:'LPG định áp xuất khẩu',vcm:'VCM',cond:'Condensate / Mogas',lng:'LNG'},
 ship:'Tên tàu',op:'Nhập / Xuất',opI:'Nhập',opE:'Xuất',cargo:'Hàng hóa',qty:'Khối lượng kế hoạch (Mt)',ratio:'Tỉ lệ C3/C4',lxh:'Số lệnh xuất hàng',agent:'Đại lý',eta:'ETA (đến vùng neo)',etb:'ETB (cập cầu)',etd:'ETD (rời cầu)',imo:'IMO (7 số)',mmsi:'MMSI (9 số)',note:'Ghi chú',cattype:'Loại hàng',status:'Trạng thái',
 doneE:'Khối lượng đã xuất',doneI:'Khối lượng đã nhập',doneX:'Khối lượng đã làm hàng',remain:'Còn lại',ofplan:'Mt kế hoạch',mt:'Mt',upd:'Cập nhật',by:'bởi',nodata:'Chưa có số liệu',updQ:'Cập nhật khối lượng',totE:'Tổng đã xuất (Mt)',totI:'Tổng đã nhập (Mt)',
 move:'Dời lịch',mE:'← Sớm 1 giờ',mL:'Trễ 1 giờ →',mS:'Trễ 12 giờ',mD:'ETD +1 giờ',pos:'Vị trí tàu',copy:'Copy MMSI',copied:'Đã copy',byname:'(tìm theo tên)',
@@ -948,8 +948,18 @@ staticText();$('note').textContent=L().loading;$('xls').hidden=true;render();
 setInterval(()=>{if(!$('dlg').open)render()},5*60e3);
 
 const upd=$('note');
+const SHEET_CSV='';
+function parseCsv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+  else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(ch!=='\r')f+=ch}
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  const h=rows.shift()||[];return rows.filter(r=>r.some(x=>x)).map(r=>{const o={};h.forEach((k,i)=>{if(r[i]!==undefined&&r[i]!=='')o[k.trim()]=r[i].trim()});return o})}
+async function getPlan(){
+  if(SHEET_CSV){const r=await fetch(SHEET_CSV+(SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    const p=n=>String(n).padStart(2,'0'),d=new Date();return {calls:parseCsv(await r.text()),generated:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`}}
+  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
 async function load(){
-  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+  try{const j=await getPlan();
     calls=(j.calls||[]).filter(c=>pd(c.etb)&&pd(c.etd));loaded=true;window.__gen=j.generated||'';
     upd.textContent=L().hint+' '+L().upd+': '+dt(j.generated||'');if(!$('dlg').open)render();}
   catch(e){upd.textContent=L().lost}
