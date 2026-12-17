@@ -629,38 +629,42 @@ function buildXlsx(){
   const NAVY='354184',LINE='B7C3D6',NIGHT='E6ECF5';
   const wk=calls.filter(inWeek).sort((a,b)=>(a.etb||'').localeCompare(b.etb||''));
   const bk=XL.Book();
-  // ---- sheet 1: grid
-  const g=bk.Sheet(xt.sh1);g.widths=[16,...Array(14).fill(12.5)];
+  // ---- sheet 1: hourly grid, one row per jetty (like the board)
+  const NC=168,col0=1;
+  const g=bk.Sheet(xt.sh1);g.widths=[15,...Array(NC).fill(1.45)];
   const title={font:{b:1,sz:15,color:NAVY},h:'center'},sub={font:{i:1,sz:10,color:'44546A'},h:'center'};
-  g.merge(0,0,0,14,xt.title,title).height(0,26);
-  g.merge(1,0,1,14,xt.range(ws,we),sub).height(1,18);
+  g.merge(0,0,0,NC,xt.title,title).height(0,26);
+  g.merge(1,0,1,NC,xt.range(ws,we),sub).height(1,18);
   const hd={font:{b:1,sz:10,color:'FFFFFF'},fill:NAVY,border:'FFFFFF',h:'center'};
+  const hx=c=>String(c).replace('#','');
+  const mix=(a,b,t)=>{a=hx(a);b=hx(b);let o='';for(let i=0;i<3;i++){const x=parseInt(a.substr(i*2,2),16),y=parseInt(b.substr(i*2,2),16);o+=Math.round(x+(y-x)*t).toString(16).padStart(2,'0')}return o.toUpperCase()};
+  const dayF=d=>hx(DAYC[d]).toUpperCase(),nightF=d=>mix(DAYC[d],'1E2D5A',0.14);
   g.merge(3,0,4,0,xt.jd,hd);
-  for(let d=0;d<7;d++){const dd=addD(ws,d);g.merge(3,1+2*d,3,2+2*d,`${l.days[d]} ${dm(dd)}`,hd);
-    g.set(4,1+2*d,xt.day,{font:{b:1,sz:8,color:NAVY},fill:'DCE6F2',border:LINE,h:'center'});
-    g.set(4,2+2*d,xt.night,{font:{b:1,sz:8,color:'FFFFFF'},fill:'5B7090',border:LINE,h:'center'});}
-  g.height(3,20).height(4,16);g.freeze=5;
-  const slot=ms=>Math.max(0,Math.min(13,Math.floor((ms-t0)/(12*H))));
+  for(let d=0;d<7;d++){const dd=addD(ws,d),c=col0+d*24;
+    g.merge(3,c,3,c+23,`${l.days[d]} ${dm(dd)}`,{font:{b:1,sz:10,color:NAVY},fill:hx(DAYH[d]).toUpperCase(),border:'FFFFFF',h:'center'});
+    for(const [h0,h1,t] of [[0,6,'00'],[6,12,'06'],[12,18,'12'],[18,24,'18']])g.merge(4,c+h0,4,c+h1-1,t,{font:{sz:7,color:'5A6480'},fill:dayF(d),border:'FFFFFF',h:'left'});}
+  g.height(3,20).height(4,13);g.freeze=5;
+  const t0w=ws.getTime(),hc=ms=>(ms-t0w)/H;
   let r=5;
   for(const j of JIDS){
-    const rows=wk.filter(c=>c.jetty===j).map(c=>({c,a:slot(pd(c.etb).getTime()),b:slot(pd(c.etd).getTime()-60e3)})).filter(o=>pd(o.c.etd).getTime()>t0-7*H&&pd(o.c.etb).getTime()<t0+161*H);
+    const rows=wk.filter(c=>c.jetty===j).map(c=>{const a=Math.max(0,Math.floor(hc(pd(c.etb).getTime()))),b=Math.min(NC-1,Math.ceil(hc(pd(c.etd).getTime()))-1);return {c,a,b}}).filter(o=>o.b>=0&&o.a<=NC-1&&o.b>=o.a).sort((x,y)=>x.a-y.a);
     const lanes=[];rows.forEach(o=>{let ln=lanes.findIndex(e=>e<o.a);if(ln<0){ln=lanes.length;lanes.push(-1)}lanes[ln]=o.b;o.ln=ln});
     const n=Math.max(1,lanes.length);
-    g.merge(r,0,r+n-1,0,jn(j),{font:{b:1,sz:10,color:NAVY},fill:'EEF2F8',border:LINE,h:'center'});
-    for(let i=0;i<n;i++){g.height(r+i,46);for(let k=0;k<14;k++)g.set(r+i,1+k,null,{fill:k%2?NIGHT:null,border:LINE})}
+    g.merge(r,0,r+n-1,0,jn(j),{font:{b:1,sz:11,color:NAVY},fill:'EEF1F7',border:'C3CCDA',h:'center'});
+    for(let i=0;i<n;i++){g.height(r+i,52);for(let k=0;k<NC;k++){const d=Math.floor(k/24),hr=k%24,night=hr<7||hr>=19,f=night?nightF(d):dayF(d);g.set(r+i,col0+k,null,{fill:f,border:mix(f,'1E2D5A',0.08)})}}
     for(const o of rows){const c=o.c,[bg,fg]=colOf(c);const q=num(c.qty);
-      const txt=[[c.ship,{b:1,sz:10,color:fg}],['\n'+'ETB '+dt(c.etb)+'\nETD '+dt(c.etd),{sz:8,color:fg}]];
-      if(q>0)txt.push(['\n'+fmtN(q)+' '+l.mt,{b:1,sz:8,color:fg}]);
-      g.merge(r+o.ln,1+o.a,r+o.ln,1+o.b,txt,{fill:bg,border:'FFFFFF',h:'center'});
-      if(q>0)g.height(r+o.ln,58);}
+      const txt=[[c.ship,{b:1,sz:9,color:fg}],['\nETB '+dt(c.etb)+'\nETD '+dt(c.etd),{sz:7,color:fg}]];
+      if(q>0)txt.push(['\n'+fmtN(q)+' '+l.mt,{b:1,sz:7,color:fg}]);
+      g.merge(r+o.ln,col0+o.a,r+o.ln,col0+o.b,txt,{fill:bg,border:mix(bg,'000000',0.35),h:'center'});
+      if(q>0)g.height(r+o.ln,60);}
     r+=n;
   }
   r++;
-  g.merge(r,0,r,6,xt.note,{font:{b:1,sz:10,color:NAVY}});r++;
-  for(const k of Object.keys(CC)){g.set(r,1,null,{fill:CC[k][0],border:LINE});g.merge(r,2,r,8,l.cat[k],{font:{sz:9}});g.height(r,16);r++}
-  g.set(r,1,null,{fill:NIGHT,border:LINE});g.merge(r,2,r,8,xt.ns,{font:{sz:9}});r+=2;
-  g.merge(r,0,r,14,l.foot,{font:{i:1,sz:9,color:'44546A'}});g.height(r,28);r++;
-  g.merge(r,0,r,14,`${xt.made}: ${dt(Date.now())}`,{font:{sz:8,color:'7F8C9F'}});
+  g.merge(r,0,r,40,xt.note,{font:{b:1,sz:10,color:NAVY}});r++;
+  for(const k of Object.keys(CC)){g.merge(r,1,r,4,null,{fill:hx(CC[k][0]).toUpperCase(),border:'C3CCDA'});g.merge(r,6,r,60,l.cat[k],{font:{sz:9}});g.height(r,15);r++}
+  g.merge(r,1,r,4,null,{fill:nightF(2),border:'C3CCDA'});g.merge(r,6,r,60,xt.ns,{font:{sz:9}});r+=2;
+  g.merge(r,0,r,NC,l.foot,{font:{i:1,sz:9,color:'44546A'}});g.height(r,28);r++;
+  g.merge(r,0,r,NC,`${xt.made}: ${dt(Date.now())}`,{font:{sz:8,color:'7F8C9F'}});
   // ---- sheet 2: list
   const s2=bk.Sheet(xt.sh2);
   const cols=[[xt.no,5],[l.jetty,12],[l.ship,20],[l.cattype,24],[l.op,11],[l.cargo,18],[l.qty,13],[l.ratio,22],[l.lxh,24],[l.agent,20],['ETA',12],['ETB',12],['ETD',12],[l.status,16],[xt.done,12],[l.note,42]];
