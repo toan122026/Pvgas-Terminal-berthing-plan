@@ -948,15 +948,16 @@ staticText();$('note').textContent=L().loading;$('xls').hidden=true;render();
 setInterval(()=>{if(!$('dlg').open)render()},5*60e3);
 
 const upd=$('note');
-const SHEET_CSV='';
+const SHEET_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vRCwTjdwY0fZoze-Zif6qCYPNy5iLNf-51ieatRsTiqTGWMjCNK7ekUD4znZiEoNxw-fbhgmCcGfJqM/pub?gid=13&single=true&output=csv';
 function parseCsv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
   if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
   else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(ch!=='\r')f+=ch}
   if(f!==''||row.length){row.push(f);rows.push(row)}
   const h=rows.shift()||[];return rows.filter(r=>r.some(x=>x)).map(r=>{const o={};h.forEach((k,i)=>{if(r[i]!==undefined&&r[i]!=='')o[k.trim()]=r[i].trim()});return o})}
 async function getPlan(){
-  if(SHEET_CSV){const r=await fetch(SHEET_CSV+(SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-    const p=n=>String(n).padStart(2,'0'),d=new Date();return {calls:parseCsv(await r.text()),generated:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`}}
+  if(SHEET_CSV){try{const r=await fetch(SHEET_CSV+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    const cs=parseCsv(await r.text());if(!cs.length||!('ship' in cs[0]))throw 0;
+    const p=n=>String(n).padStart(2,'0'),d=new Date();return {calls:cs,generated:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`}}catch(e){}}
   const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
 async function load(){
   try{const j=await getPlan();
